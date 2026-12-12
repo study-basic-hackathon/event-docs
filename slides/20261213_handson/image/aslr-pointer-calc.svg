@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 660" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',system-ui,sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#23303d"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="660" fill="#ffffff"/>
+
+  <!-- ===== Left panel : binary layout (fixed) ===== -->
+  <text x="60" y="52" font-size="20" font-weight="700" fill="#0ea5a0">① バイナリ上の配置（ビルドごとに固定）</text>
+  <rect x="60" y="70" width="400" height="280" rx="8" fill="#f4f9fa" stroke="#0ea5a0" stroke-width="2.5"/>
+  <line x1="60" y1="128" x2="460" y2="128" stroke="#dbe4ea" stroke-width="1.5"/>
+  <line x1="60" y1="186" x2="460" y2="186" stroke="#dbe4ea" stroke-width="1.5"/>
+  <line x1="60" y1="244" x2="460" y2="244" stroke="#dbe4ea" stroke-width="1.5"/>
+  <line x1="60" y1="292" x2="460" y2="292" stroke="#dbe4ea" stroke-width="1.5"/>
+  <text x="82" y="106" font-size="17" font-weight="700" fill="#23303d">PHP 先頭</text>
+  <text x="440" y="106" font-size="16" fill="#6b7a8c" text-anchor="end">+0x000</text>
+  <text x="82" y="164" font-size="17" font-weight="700" fill="#23303d">関数A</text>
+  <text x="440" y="164" font-size="16" fill="#6b7a8c" text-anchor="end">+0x100</text>
+  <text x="82" y="222" font-size="17" font-weight="700" fill="#23303d">関数B</text>
+  <text x="440" y="222" font-size="16" fill="#6b7a8c" text-anchor="end">+0x250</text>
+  <text x="82" y="278" font-size="17" font-weight="700" fill="#d94f4f">system()</text>
+  <text x="440" y="278" font-size="16" fill="#6b7a8c" text-anchor="end">+0x480</text>
+  <text x="82" y="325" font-size="14" fill="#6b7a8c">関数どうしの相対位置（オフセット）は常に同じ</text>
+
+  <!-- ===== Right panel : actual memory (ASLR base) ===== -->
+  <text x="720" y="52" font-size="20" font-weight="700" fill="#3d7dd6">② 実メモリ（起動時にベース決定＝ASLR）</text>
+  <rect x="720" y="70" width="400" height="280" rx="8" fill="#eaf1fb" stroke="#3d7dd6" stroke-width="2.5"/>
+  <line x1="720" y1="128" x2="1120" y2="128" stroke="#cdddf4" stroke-width="1.5"/>
+  <line x1="720" y1="186" x2="1120" y2="186" stroke="#cdddf4" stroke-width="1.5"/>
+  <line x1="720" y1="244" x2="1120" y2="244" stroke="#cdddf4" stroke-width="1.5"/>
+  <line x1="720" y1="292" x2="1120" y2="292" stroke="#cdddf4" stroke-width="1.5"/>
+  <text x="742" y="100" font-size="16" font-weight="700" fill="#3d7dd6">ベース番地</text>
+  <text x="1100" y="118" font-size="15" fill="#6b7a8c" text-anchor="end">0x5607a1b40000（毎回ランダム）</text>
+  <text x="742" y="164" font-size="16" font-weight="700" fill="#23303d">関数A</text>
+  <text x="1100" y="164" font-size="15" fill="#6b7a8c" text-anchor="end">0x5607a1b40100 ★流出済み</text>
+  <text x="742" y="222" font-size="16" font-weight="700" fill="#23303d">関数B</text>
+  <text x="1100" y="222" font-size="15" fill="#6b7a8c" text-anchor="end">0x5607a1b40250</text>
+  <text x="742" y="278" font-size="16" font-weight="700" fill="#d94f4f">system()</text>
+  <text x="1100" y="278" font-size="15" fill="#6b7a8c" text-anchor="end">0x5607a1b40480</text>
+  <text x="742" y="325" font-size="14" fill="#6b7a8c">実番地 ＝ ベース番地 ＋ オフセット</text>
+
+  <!-- arrow between panels -->
+  <line x1="460" y1="210" x2="720" y2="210" stroke="#23303d" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="590" y="198" font-size="15" font-weight="700" fill="#23303d" text-anchor="middle">base ＋ offset</text>
+
+  <!-- ===== calculation flow ===== -->
+  <rect x="60" y="400" width="300" height="110" rx="8" fill="#e6f6f4" stroke="#0ea5a0" stroke-width="2.5"/>
+  <text x="210" y="432" font-size="16" font-weight="700" fill="#0ea5a0" text-anchor="middle">流出した 関数A の実番地</text>
+  <text x="210" y="462" font-size="17" font-weight="700" fill="#23303d" text-anchor="middle">0x5607a1b40100</text>
+  <text x="210" y="488" font-size="13" fill="#6b7a8c" text-anchor="middle">前ステップでCookie経由でリーク</text>
+
+  <line x1="362" y1="455" x2="438" y2="455" stroke="#23303d" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="400" y="441" font-size="14" font-weight="700" fill="#23303d" text-anchor="middle">− 0x100</text>
+
+  <rect x="440" y="400" width="300" height="110" rx="8" fill="#eaf1fb" stroke="#3d7dd6" stroke-width="2.5"/>
+  <text x="590" y="432" font-size="16" font-weight="700" fill="#3d7dd6" text-anchor="middle">ベース番地が判明</text>
+  <text x="590" y="462" font-size="17" font-weight="700" fill="#23303d" text-anchor="middle">0x5607a1b40000</text>
+  <text x="590" y="488" font-size="13" fill="#6b7a8c" text-anchor="middle">実番地 − 既知オフセット</text>
+
+  <line x1="742" y1="455" x2="818" y2="455" stroke="#23303d" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="780" y="441" font-size="14" font-weight="700" fill="#23303d" text-anchor="middle">＋ offset</text>
+
+  <rect x="820" y="400" width="300" height="110" rx="8" fill="#fbe9e9" stroke="#d94f4f" stroke-width="2.5"/>
+  <text x="970" y="432" font-size="16" font-weight="700" fill="#d94f4f" text-anchor="middle">全関数の番地を計算</text>
+  <text x="970" y="462" font-size="16" font-weight="700" fill="#23303d" text-anchor="middle">system() ＝ base＋0x480</text>
+  <text x="970" y="488" font-size="13" fill="#6b7a8c" text-anchor="middle">他の関数も同様に算出可能</text>
+
+  <!-- footer banner -->
+  <rect x="60" y="560" width="1060" height="64" rx="8" fill="#fbf1e8" stroke="#e8853a" stroke-width="2.5"/>
+  <text x="590" y="590" font-size="18" font-weight="700" fill="#b06a28" text-anchor="middle">⚠ Webサーバーはプロセスが起動したまま → 次のリクエストでも同じベース</text>
+  <text x="590" y="614" font-size="15" fill="#6b7a8c" text-anchor="middle">一度ベースが分かれば使い回せる ＝ 本来防御壁のはずの ASLR が実質無効化</text>
+</svg>

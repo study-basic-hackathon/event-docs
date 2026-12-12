@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',system-ui,sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#23303d"/>
+    </marker>
+    <marker id="arR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#d94f4f"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="560" fill="#ffffff"/>
+
+  <text x="590" y="52" font-size="22" font-weight="700" fill="#23303d" text-anchor="middle">ポインタを二段たどらせて、仕込んだ関数を実行させる</text>
+
+  <!-- craft bracket over B & C -->
+  <line x1="340" y1="150" x2="850" y2="150" stroke="#d94f4f" stroke-width="2.5"/>
+  <line x1="340" y1="150" x2="340" y2="205" stroke="#d94f4f" stroke-width="2.5"/>
+  <line x1="850" y1="150" x2="850" y2="205" stroke="#d94f4f" stroke-width="2.5"/>
+  <text x="595" y="138" font-size="18" font-weight="700" fill="#d94f4f" text-anchor="middle">B2 でここを細工</text>
+
+  <!-- Box A : PS macro -->
+  <rect x="50" y="205" width="250" height="130" rx="8" fill="#eaf1fb" stroke="#3d7dd6" stroke-width="2.5"/>
+  <text x="175" y="252" font-size="15" font-weight="700" fill="#3d7dd6" text-anchor="middle">PS(hash_serialize_verifier)</text>
+  <text x="175" y="282" font-size="14" fill="#23303d" text-anchor="middle">C言語のマクロ</text>
+  <text x="175" y="306" font-size="14" fill="#6b7a8c" text-anchor="middle">実体はポインタ①</text>
+
+  <line x1="300" y1="270" x2="338" y2="270" stroke="#23303d" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="319" y="258" font-size="13" fill="#6b7a8c" text-anchor="middle">指す</text>
+
+  <!-- Box B : crafted pointer -->
+  <rect x="340" y="205" width="220" height="130" rx="8" fill="#fbe9e9" stroke="#d94f4f" stroke-width="2.5"/>
+  <text x="450" y="252" font-size="16" font-weight="700" fill="#d94f4f" text-anchor="middle">細工した場所</text>
+  <text x="450" y="282" font-size="14" fill="#23303d" text-anchor="middle">ポインタ②</text>
+  <text x="450" y="306" font-size="14" fill="#6b7a8c" text-anchor="middle">（配列を指すよう改ざん）</text>
+
+  <line x1="560" y1="270" x2="598" y2="270" stroke="#d94f4f" stroke-width="2.5" marker-end="url(#arR)"/>
+  <text x="579" y="258" font-size="13" fill="#6b7a8c" text-anchor="middle">指す</text>
+
+  <!-- Box C : crafted array -->
+  <rect x="600" y="205" width="250" height="130" rx="8" fill="#fbe9e9" stroke="#d94f4f" stroke-width="2.5"/>
+  <text x="725" y="252" font-size="16" font-weight="700" fill="#d94f4f" text-anchor="middle">細工された配列</text>
+  <text x="725" y="282" font-size="14" fill="#23303d" text-anchor="middle">zend_array</text>
+  <text x="725" y="306" font-size="14" fill="#6b7a8c" text-anchor="middle">関数ポインタを持つ</text>
+
+  <line x1="850" y1="270" x2="888" y2="270" stroke="#d94f4f" stroke-width="2.5" marker-end="url(#arR)"/>
+  <text x="869" y="258" font-size="13" fill="#6b7a8c" text-anchor="middle">呼出</text>
+
+  <!-- Box D : system() -->
+  <rect x="890" y="205" width="240" height="130" rx="8" fill="#d94f4f" stroke="#b23636" stroke-width="2.5"/>
+  <text x="1010" y="252" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">任意コード実行</text>
+  <text x="1010" y="284" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">system("id&gt;/out/p1")</text>
+  <text x="1010" y="308" font-size="14" fill="#ffe3e3" text-anchor="middle">= RCE 成立</text>
+
+  <!-- trigger banner -->
+  <rect x="50" y="400" width="1080" height="90" rx="8" fill="#fbf1e8" stroke="#e8853a" stroke-width="2.5"/>
+  <text x="590" y="436" font-size="18" font-weight="700" fill="#b06a28" text-anchor="middle">リクエスト処理の最後に、PS(hash_serialize_verifier) の指す先をたどって関数を実行してしまう</text>
+  <text x="590" y="466" font-size="15" fill="#6b7a8c" text-anchor="middle">→ ②③で判明した system() の番地を配列に仕込んでおけば、攻撃者が選んだ任意の関数が動く</text>
+</svg>
