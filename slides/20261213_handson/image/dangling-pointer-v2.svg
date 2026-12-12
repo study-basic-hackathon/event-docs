@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',system-ui,sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#23303d"/>
+    </marker>
+    <marker id="arrowDanger" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#d94f4f"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="620" fill="#ffffff"/>
+
+  <!-- ===== Panel 1 : 正常時 ===== -->
+  <g>
+    <text x="70" y="52" font-size="26" font-weight="700" fill="#0ea5a0">① 正常時</text>
+    <text x="70" y="82" font-size="18" fill="#6b7a8c">ポインタが確保済みメモリを指す</text>
+
+    <!-- pointer box -->
+    <rect x="70" y="120" width="150" height="70" rx="8" fill="#f4f9fa" stroke="#0ea5a0" stroke-width="2"/>
+    <text x="145" y="150" font-size="19" font-weight="700" fill="#23303d" text-anchor="middle">ポインタ</text>
+    <text x="145" y="176" font-size="15" fill="#6b7a8c" text-anchor="middle">&amp;0x1000</text>
+
+    <!-- arrow -->
+    <line x1="220" y1="155" x2="300" y2="155" stroke="#23303d" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <!-- memory block -->
+    <rect x="305" y="115" width="260" height="80" rx="8" fill="#e6f6f4" stroke="#0ea5a0" stroke-width="2.5"/>
+    <text x="435" y="148" font-size="18" font-weight="700" fill="#23303d" text-anchor="middle">確保済みメモリ</text>
+    <text x="435" y="176" font-size="17" fill="#0ea5a0" text-anchor="middle" font-weight="700">セッションID</text>
+    <text x="305" y="210" font-size="14" fill="#6b7a8c">番地 0x1000</text>
+  </g>
+
+  <line x1="70" y1="248" x2="1110" y2="248" stroke="#dbe4ea" stroke-width="1.5"/>
+
+  <!-- ===== Panel 2 : OOMで解放 ===== -->
+  <g>
+    <text x="70" y="300" font-size="26" font-weight="700" fill="#e8853a">② OOM でメモリ解放</text>
+    <text x="70" y="330" font-size="18" fill="#6b7a8c">領域は解放されたのにポインタは番地を指したまま = ダングリング</text>
+
+    <!-- pointer box -->
+    <rect x="70" y="368" width="150" height="70" rx="8" fill="#f4f9fa" stroke="#e8853a" stroke-width="2"/>
+    <text x="145" y="398" font-size="19" font-weight="700" fill="#23303d" text-anchor="middle">ポインタ</text>
+    <text x="145" y="424" font-size="15" fill="#6b7a8c" text-anchor="middle">&amp;0x1000</text>
+
+    <!-- arrow dangling -->
+    <line x1="220" y1="403" x2="300" y2="403" stroke="#e8853a" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+
+    <!-- freed block -->
+    <rect x="305" y="363" width="260" height="80" rx="8" fill="#fbf1e8" stroke="#e8853a" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <text x="435" y="398" font-size="18" font-weight="700" fill="#b06a28" text-anchor="middle">解放済み（空き）</text>
+    <text x="435" y="424" font-size="15" fill="#6b7a8c" text-anchor="middle">いつ上書きされてもおかしくない</text>
+    <text x="305" y="458" font-size="14" fill="#6b7a8c">番地 0x1000</text>
+
+    <!-- label dangling -->
+    <text x="305" y="492" font-size="21" font-weight="700" fill="#e8853a">↑ これがダングリングポインタ</text>
+  </g>
+
+  <!-- ===== Panel 3 : 攻撃者が上書き ===== -->
+  <g>
+    <text x="640" y="300" font-size="26" font-weight="700" fill="#d94f4f">③ 攻撃者が上書き</text>
+    <text x="640" y="330" font-size="18" fill="#6b7a8c">同じ番地に偽装データ。ポインタはそれを指してしまう</text>
+
+    <!-- pointer box -->
+    <rect x="640" y="368" width="150" height="70" rx="8" fill="#f4f9fa" stroke="#d94f4f" stroke-width="2"/>
+    <text x="715" y="398" font-size="19" font-weight="700" fill="#23303d" text-anchor="middle">ポインタ</text>
+    <text x="715" y="424" font-size="15" fill="#6b7a8c" text-anchor="middle">&amp;0x1000</text>
+
+    <!-- arrow danger -->
+    <line x1="790" y1="403" x2="870" y2="403" stroke="#d94f4f" stroke-width="2.5" marker-end="url(#arrowDanger)"/>
+
+    <!-- malicious block -->
+    <rect x="875" y="363" width="235" height="80" rx="8" fill="#fbe9e9" stroke="#d94f4f" stroke-width="2.5"/>
+    <text x="992" y="398" font-size="18" font-weight="700" fill="#d94f4f" text-anchor="middle">偽装データ</text>
+    <text x="992" y="424" font-size="15" fill="#6b7a8c" text-anchor="middle">攻撃者が仕込んだ内容</text>
+    <text x="875" y="458" font-size="14" fill="#6b7a8c">番地 0x1000（同じ場所）</text>
+  </g>
+
+  <text x="640" y="508" font-size="16" fill="#6b7a8c">※ セッションIDを指すポインタがダングリング → 偽装データを本物として読み込んでしまう</text>
+</svg>
